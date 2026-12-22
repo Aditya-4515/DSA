@@ -7,23 +7,31 @@ public:
 
         int leftMax = 0;
         int rightMax = 0;
+
         int water = 0;
 
         while (left < right) {
+
             if (height[left] < height[right]) {
+
                 if (height[left] >= leftMax) {
                     leftMax = height[left];
-                } else {
+                }
+                else {
                     water += leftMax - height[left];
                 }
+
                 left++;
-            } 
+            }
             else {
+
                 if (height[right] >= rightMax) {
                     rightMax = height[right];
-                } else {
+                }
+                else {
                     water += rightMax - height[right];
                 }
+
                 right--;
             }
         }
