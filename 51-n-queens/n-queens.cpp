@@ -8,6 +8,7 @@ public:
                vector<bool>& diag1,
                vector<bool>& diag2) {
 
+        // All queens are placed successfully
         if (row == n) {
             ans.push_back(board);
             return;
@@ -27,6 +28,7 @@ public:
             diag1[row - j + n - 1] = true;
             diag2[row + j] = true;
 
+            // Move to next row
             solve(row + 1, n, board, col, diag1, diag2);
 
             // Backtracking
@@ -51,3 +53,4 @@ public:
         return ans;
     }
 };
+
